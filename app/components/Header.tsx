@@ -26,7 +26,16 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center group">
+          <Link href="/" className="flex items-center space-x-3 group">
+            <div className="relative w-20 h-20 transition-transform duration-300 group-hover:scale-110 flex-shrink-0">
+              <Image
+                src="/logo.png"
+                alt="Nextwisdom Tech Logo"
+                width={100}
+                height={100}
+                className="object-contain h-20 w-20 rounded-lg filter drop-shadow-[0_0_8px_rgba(0,191,255,0.3)]"
+              />
+            </div>
             <div>
               <h1 className="text-xl font-extrabold text-white tracking-wide">
                 Nextwisdom <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Tech</span>
@@ -45,15 +54,13 @@ const Header = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium transition-all duration-300 relative py-2 ${
-                    isActive ? "text-cyan-400" : "text-gray-300 hover:text-white"
-                  }`}
+                  className={`text-sm font-medium transition-all duration-300 relative py-2 ${isActive ? "text-cyan-400" : "text-gray-300 hover:text-white"
+                    }`}
                 >
                   {link.name}
                   <span
-                    className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 hover:w-full"
-                    }`}
+                    className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 ${isActive ? "w-full" : "w-0 hover:w-full"
+                      }`}
                   ></span>
                 </Link>
               );
@@ -78,19 +85,16 @@ const Header = () => {
           >
             <div className="w-6 h-6 flex flex-col justify-center items-center">
               <span
-                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${
-                  isMenuOpen ? "rotate-45 translate-y-1" : "-translate-y-0.5"
-                }`}
+                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isMenuOpen ? "rotate-45 translate-y-1" : "-translate-y-0.5"
+                  }`}
               ></span>
               <span
-                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5 ${
-                  isMenuOpen ? "opacity-0" : "opacity-100"
-                }`}
+                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5 ${isMenuOpen ? "opacity-0" : "opacity-100"
+                  }`}
               ></span>
               <span
-                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${
-                  isMenuOpen ? "-rotate-45 -translate-y-1" : "translate-y-0.5"
-                }`}
+                className={`bg-white block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isMenuOpen ? "-rotate-45 -translate-y-1" : "translate-y-0.5"
+                  }`}
               ></span>
             </div>
           </button>
@@ -98,9 +102,8 @@ const Header = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? "max-h-72 opacity-100" : "max-h-0 opacity-0"
-          } overflow-hidden`}
+          className={`md:hidden transition-all duration-300 ease-in-out ${isMenuOpen ? "max-h-72 opacity-100" : "max-h-0 opacity-0"
+            } overflow-hidden`}
         >
           <nav className="py-4 space-y-2 border-t border-white/5 bg-slate-950/80 backdrop-blur-lg px-2 rounded-b-2xl">
             {navLinks.map((link) => {
@@ -109,11 +112,10 @@ const Header = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`block px-4 py-2.5 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? "bg-cyan-500/10 text-cyan-400"
-                      : "text-gray-300 hover:bg-white/5 hover:text-white"
-                  }`}
+                  className={`block px-4 py-2.5 rounded-lg text-base font-medium transition-colors ${isActive
+                    ? "bg-cyan-500/10 text-cyan-400"
+                    : "text-gray-300 hover:bg-white/5 hover:text-white"
+                    }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}
