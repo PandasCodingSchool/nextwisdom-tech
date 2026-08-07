@@ -37,8 +37,9 @@ export const metadata: Metadata = {
   creator: "Nextwisdom Tech",
   publisher: "Nextwisdom Tech",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/icon.png",
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     type: "website",
