@@ -9,7 +9,7 @@ const techCategories = [
     color: "#00BFFF",
     techs: [
       { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
-      { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/000000" },
+      { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
       {
         name: "TypeScript",
         icon: "https://cdn.simpleicons.org/typescript/3178C6",
@@ -39,7 +39,7 @@ const techCategories = [
   },
   {
     label: "Database",
-    color: "#0C1C47",
+    color: "#8A2BE2",
     techs: [
       {
         name: "PostgreSQL",
@@ -66,7 +66,7 @@ const techCategories = [
         name: "GitHub Actions",
         icon: "https://cdn.simpleicons.org/githubactions/2088FF",
       },
-      { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/000000" },
+      { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF" },
       { name: "Nginx", icon: "https://cdn.simpleicons.org/nginx/009639" },
     ],
   },
@@ -79,7 +79,7 @@ const techCategories = [
         icon: "https://cdn.simpleicons.org/tensorflow/FF6F00",
       },
       { name: "PyTorch", icon: "https://cdn.simpleicons.org/pytorch/EE4C2C" },
-      { name: "OpenAI", icon: "https://cdn.simpleicons.org/openai/000000" },
+      { name: "OpenAI", icon: "https://cdn.simpleicons.org/openai/FFFFFF" },
       {
         name: "Hugging Face",
         icon: "https://cdn.simpleicons.org/huggingface/FFD21E",
@@ -101,27 +101,28 @@ function TechSection() {
   const active = techCategories.find((c) => c.label === activeTab)!;
 
   return (
-    <section className="py-20 bg-[#FAF9F7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-[#0C1C47] mb-4">
+    <section className="py-24 relative border-t border-white/5 bg-[#03060f]">
+      <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-extrabold text-white mb-4 tracking-tight">
             Technologies We Use
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            A modern, battle-tested stack across every layer of the product
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+            A modern, battle-tested stack across every layer of the architecture
           </p>
         </div>
 
-        {/* Category Tabs */}
+        {/* Tab Selection */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {techCategories.map((cat) => (
             <button
               key={cat.label}
               onClick={() => setActiveTab(cat.label)}
-              className={`px-5 py-2 rounded-full font-medium text-sm transition-all duration-200 ${
+              className={`px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 ${
                 activeTab === cat.label
-                  ? "text-white shadow-md scale-105"
-                  : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300"
+                  ? "text-white shadow-lg shadow-cyan-500/10 scale-105"
+                  : "bg-white/5 text-gray-400 border border-white/5 hover:border-white/10 hover:text-white"
               }`}
               style={
                 activeTab === cat.label ? { backgroundColor: cat.color } : {}
@@ -133,52 +134,53 @@ function TechSection() {
         </div>
 
         {/* Tech Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 mb-16">
           {active.techs.map((tech) => (
             <div
               key={tech.name}
-              className="bg-white rounded-2xl p-5 flex flex-col items-center gap-3 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+              className="glass-card rounded-2xl p-6 flex flex-col items-center gap-4 hover:-translate-y-1 transition-all duration-300 group"
             >
-              <div className="w-12 h-12 flex items-center justify-center">
+              <div className="w-12 h-12 flex items-center justify-center relative">
+                <div className="absolute inset-0 bg-white/5 rounded-lg filter blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <img
                   src={tech.icon}
                   alt={tech.name}
-                  width={48}
-                  height={48}
-                  className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300 relative z-10"
                 />
               </div>
-              <span className="text-sm font-medium text-gray-700 text-center leading-tight">
+              <span className="text-sm font-semibold text-gray-300 group-hover:text-white text-center leading-tight">
                 {tech.name}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Summary bar */}
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-4">
+        {/* Tech summary status cards */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {techCategories.map((cat) => (
             <button
               key={cat.label}
               onClick={() => setActiveTab(cat.label)}
-              className={`rounded-xl p-4 text-center transition-all duration-200 border-2 ${
+              className={`rounded-2xl p-5 text-center transition-all duration-300 border ${
                 activeTab === cat.label
-                  ? "border-opacity-100"
-                  : "border-transparent bg-white"
+                  ? "bg-white/5"
+                  : "bg-transparent border-white/5 hover:border-white/10"
               }`}
               style={
                 activeTab === cat.label
                   ? {
                       borderColor: cat.color,
-                      backgroundColor: `${cat.color}10`,
+                      boxShadow: `0 4px 20px -5px ${cat.color}30`,
                     }
                   : {}
               }
             >
-              <div className="text-2xl font-bold" style={{ color: cat.color }}>
+              <div className="text-3xl font-extrabold" style={{ color: cat.color }}>
                 {cat.techs.length}+
               </div>
-              <div className="text-xs text-gray-500 mt-1">{cat.label}</div>
+              <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider mt-2">{cat.label}</div>
             </button>
           ))}
         </div>
@@ -201,7 +203,7 @@ export default function Services() {
         "Custom web applications built with modern frameworks like React, Next.js, and Node.js",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -214,6 +216,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-cyan-500/10 to-blue-500/10",
+      borderColor: "group-hover:border-cyan-500/30",
       features: [
         "Responsive Design",
         "SEO Optimization",
@@ -227,7 +231,7 @@ export default function Services() {
         "Native and cross-platform mobile applications for iOS and Android",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -240,6 +244,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-orange-500/10 to-red-500/10",
+      borderColor: "group-hover:border-orange-500/30",
       features: [
         "Cross-Platform",
         "Native Performance",
@@ -252,7 +258,7 @@ export default function Services() {
       description: "Scalable cloud infrastructure and deployment solutions",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -265,6 +271,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-blue-500/10 to-indigo-500/10",
+      borderColor: "group-hover:border-blue-500/30",
       features: [
         "AWS/Azure Integration",
         "Auto Scaling",
@@ -278,7 +286,7 @@ export default function Services() {
         "Intelligent solutions powered by artificial intelligence and machine learning",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -291,6 +299,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-purple-500/10 to-pink-500/10",
+      borderColor: "group-hover:border-purple-500/30",
       features: [
         "Data Analytics",
         "Predictive Models",
@@ -304,7 +314,7 @@ export default function Services() {
         "Complete online store solutions with payment integration and inventory management",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -317,6 +327,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-emerald-500/10 to-teal-500/10",
+      borderColor: "group-hover:border-emerald-500/30",
       features: [
         "Payment Gateway",
         "Inventory Management",
@@ -330,7 +342,7 @@ export default function Services() {
         "Comprehensive digital transformation strategies and implementation",
       icon: (
         <svg
-          className="w-8 h-8"
+          className="w-7 h-7"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -343,6 +355,8 @@ export default function Services() {
           />
         </svg>
       ),
+      color: "from-indigo-500/10 to-cyan-500/10",
+      borderColor: "group-hover:border-indigo-500/30",
       features: [
         "Process Automation",
         "Legacy System Migration",
@@ -353,20 +367,24 @@ export default function Services() {
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-20 bg-[#060913] min-h-screen overflow-hidden relative">
+      {/* Grid overlay */}
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div
             className={`text-center transform transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}
           >
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-              Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0ea5e9] to-[#1e3a8a]">
-                Services
-              </span>
+            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-6">
+              <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span className="text-xs font-semibold text-gray-300 tracking-wide uppercase">Expert Offerings</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
+              Our <span className="text-gradient">Services</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
               Comprehensive technology solutions designed to accelerate your
               business growth and digital transformation journey.
             </p>
@@ -375,29 +393,29 @@ export default function Services() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-20 bg-white">
+      <section className="py-20 relative z-10 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-white to-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 border border-gray-100"
+                className={`glass-card p-8 rounded-2xl border border-white/5 flex flex-col group ${service.borderColor}`}
               >
-                <div className="w-16 h-16 bg-gradient-to-r from-[#0ea5e9] to-[#1e3a8a] rounded-xl flex items-center justify-center mb-6 text-white">
+                <div className={`w-14 h-14 bg-gradient-to-br ${service.color} border border-white/10 rounded-xl flex items-center justify-center mb-6 text-white group-hover:scale-105 transition-transform duration-300`}>
                   {service.icon}
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                <h3 className="text-2xl font-bold text-white mb-4">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 mb-6">{service.description}</p>
-                <ul className="space-y-2">
+                <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">{service.description}</p>
+                <ul className="space-y-3 pt-4 border-t border-white/5">
                   {service.features.map((feature, featureIndex) => (
                     <li
                       key={featureIndex}
-                      className="flex items-center text-sm text-gray-600"
+                      className="flex items-center text-xs text-gray-300"
                     >
                       <svg
-                        className="w-4 h-4 text-[#0ea5e9] mr-2"
+                        className="w-4 h-4 text-cyan-400 mr-2"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -420,61 +438,62 @@ export default function Services() {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+      <section className="py-24 border-t border-white/5 relative bg-[#03060f]/60">
+        <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-extrabold text-white mb-4 tracking-tight">
               Our Development Process
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-400 max-w-2xl mx-auto">
               A proven methodology that ensures successful project delivery
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#0ea5e9] rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-xl">
+            <div className="text-center glass-card p-6 rounded-2xl relative">
+              <div className="w-12 h-12 bg-cyan-500/10 border border-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-cyan-400 font-extrabold text-lg">
                 1
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
+              <h3 className="text-lg font-bold text-white mb-3">
                 Discovery
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-400 text-xs leading-relaxed">
                 Understanding your business needs, goals, and technical
                 requirements
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#1e3a8a] rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-xl">
+            <div className="text-center glass-card p-6 rounded-2xl relative">
+              <div className="w-12 h-12 bg-orange-500/10 border border-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-orange-400 font-extrabold text-lg">
                 2
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Planning</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-bold text-white mb-3">Planning</h3>
+              <p className="text-gray-400 text-xs leading-relaxed">
                 Creating detailed project roadmaps, timelines, and resource
                 allocation
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#0ea5e9] rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-xl">
+            <div className="text-center glass-card p-6 rounded-2xl relative">
+              <div className="w-12 h-12 bg-purple-500/10 border border-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-purple-400 font-extrabold text-lg">
                 3
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
+              <h3 className="text-lg font-bold text-white mb-3">
                 Development
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-400 text-xs leading-relaxed">
                 Agile development with regular updates and client feedback
                 integration
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#1e3a8a] rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-xl">
+            <div className="text-center glass-card p-6 rounded-2xl relative">
+              <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-400 font-extrabold text-lg">
                 4
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Delivery</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-bold text-white mb-3">Delivery</h3>
+              <p className="text-gray-400 text-xs leading-relaxed">
                 Thorough testing, deployment, and ongoing support for your
                 solution
               </p>
@@ -487,25 +506,25 @@ export default function Services() {
       <TechSection />
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-[#1e3a8a] to-[#0f172a] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
+      <section className="py-24 relative border-t border-white/5 bg-[#03060f]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="text-4xl font-extrabold text-white mb-6 tracking-tight">
             Ready to Start Your Project?
           </h2>
-          <p className="text-xl mb-8 text-gray-300 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
             Let&apos;s discuss how our services can help transform your business
             and achieve your goals.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="bg-[#0ea5e9] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#0284c7] transform hover:scale-105 transition-all duration-300"
+              className="btn-primary text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg shadow-cyan-500/20 transform hover:scale-105 transition-all duration-300"
             >
               Get Started
             </Link>
             <Link
               href="/about"
-              className="border-2 border-[#0ea5e9] text-[#0ea5e9] px-8 py-4 rounded-full font-semibold hover:bg-[#0ea5e9] hover:text-white transition-all duration-300"
+              className="border border-white/10 bg-white/5 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 hover:border-cyan-400 hover:text-cyan-400 transition-all duration-300"
             >
               Learn More About Us
             </Link>
@@ -515,3 +534,4 @@ export default function Services() {
     </div>
   );
 }
+

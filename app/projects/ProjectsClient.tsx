@@ -69,7 +69,7 @@ const projects = [
     techStack: ["React", "Python", "MQTT", "TensorFlow Lite"],
     category: "Agriculture",
     status: "Beta",
-    color: "#0C1C47",
+    color: "#8A2BE2",
     liveUrl: "#",
     githubUrl: "#",
     icon: (
@@ -153,7 +153,7 @@ const projects = [
     techStack: ["React Native", "Node.js", "Stripe", "Firebase"],
     category: "Fintech",
     status: "In Development",
-    color: "#0C1C47",
+    color: "#8A2BE2",
     liveUrl: "#",
     githubUrl: "#",
     icon: (
@@ -184,9 +184,9 @@ const categories = [
 ];
 
 const statusColors: Record<string, string> = {
-  Live: "bg-green-100 text-green-700",
-  Beta: "bg-yellow-100 text-yellow-700",
-  "In Development": "bg-blue-100 text-blue-700",
+  Live: "bg-green-500/10 text-green-400 border border-green-500/20",
+  Beta: "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20",
+  "In Development": "bg-blue-500/10 text-blue-400 border border-blue-500/20",
 };
 
 export default function Projects() {
@@ -198,61 +198,71 @@ export default function Projects() {
       : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="pt-16">
+    <div className="pt-20 bg-[#060913] min-h-screen overflow-hidden relative">
+      {/* Grid overlay */}
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+
       {/* Hero Section */}
-      <section className="relative bg-[#FAF9F7] overflow-hidden py-20">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-[#00BFFF] bg-opacity-20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-[#FF6A00] bg-opacity-20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-          <div className="absolute -bottom-8 left-20 w-72 h-72 bg-[#0C1C47] bg-opacity-20 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+      <section className="relative py-24">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl opacity-70 animate-blob"></div>
+          <div className="absolute top-40 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-10 left-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#0C1C47] mb-6">
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-6">
+            <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span className="text-xs font-semibold text-gray-300 tracking-wide uppercase">Product Catalog</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
             Our{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00BFFF] to-[#0C1C47]">
+            <span className="text-gradient">
               In-House Projects
             </span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
             Products we have built from the ground up — driven by purpose,
             powered by technology, and designed to create lasting impact.
           </p>
-          <div className="flex justify-center gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold text-[#0C1C47]">
+          
+          <div className="flex justify-center gap-10">
+            <div className="glass-card px-6 py-3 rounded-xl border border-white/5">
+              <div className="text-3xl font-extrabold text-cyan-400">
                 {projects.length}
               </div>
-              <div className="text-gray-500 text-sm">Projects</div>
+              <div className="text-gray-400 text-xs mt-1 uppercase tracking-wider font-semibold">Projects</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-[#0C1C47]">
+            <div className="glass-card px-6 py-3 rounded-xl border border-white/5">
+              <div className="text-3xl font-extrabold text-orange-400">
                 {projects.filter((p) => p.status === "Live").length}
               </div>
-              <div className="text-gray-500 text-sm">Live</div>
+              <div className="text-gray-400 text-xs mt-1 uppercase tracking-wider font-semibold">Live</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-[#0C1C47]">
+            <div className="glass-card px-6 py-3 rounded-xl border border-white/5">
+              <div className="text-3xl font-extrabold text-purple-400">
                 {categories.length - 1}
               </div>
-              <div className="text-gray-500 text-sm">Domains</div>
+              <div className="text-gray-400 text-xs mt-1 uppercase tracking-wider font-semibold">Domains</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Filter + Grid */}
-      <section className="py-20 bg-white">
+      <section className="py-20 relative z-10 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div className="flex flex-wrap justify-center gap-3 mb-16">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full font-medium transition-all duration-200 ${
+                className={`px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 ${
                   activeCategory === cat
-                    ? "bg-gradient-to-r from-[#00BFFF] to-[#0C1C47] text-white shadow-md"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/10 scale-105"
+                    : "bg-white/5 text-gray-400 border border-white/5 hover:border-white/10 hover:text-white"
                 }`}
               >
                 {cat}
@@ -265,23 +275,23 @@ export default function Projects() {
             {filtered.map((project) => (
               <div
                 key={project.id}
-                className="bg-white border border-gray-100 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
+                className="glass-card rounded-2xl flex flex-col overflow-hidden group border border-white/5"
               >
                 {/* Card Header */}
                 <div
-                  className="p-6 flex items-start justify-between"
+                  className="p-6 flex items-start justify-between border-b border-white/5"
                   style={{
-                    background: `linear-gradient(135deg, ${project.color}18, ${project.color}08)`,
+                    background: `linear-gradient(135deg, ${project.color}15, ${project.color}05)`,
                   }}
                 >
                   <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+                    className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform duration-300"
                     style={{ backgroundColor: project.color }}
                   >
                     {project.icon}
                   </div>
                   <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full ${statusColors[project.status]}`}
+                    className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider ${statusColors[project.status]}`}
                   >
                     {project.status}
                   </span>
@@ -290,27 +300,27 @@ export default function Projects() {
                 {/* Card Body */}
                 <div className="p-6 flex flex-col flex-1">
                   <div
-                    className="text-xs font-semibold uppercase tracking-wide mb-1"
+                    className="text-xs font-semibold uppercase tracking-wider mb-2"
                     style={{ color: project.color }}
                   >
                     {project.category}
                   </div>
-                  <h3 className="text-xl font-bold text-[#0C1C47] mb-1">
+                  <h3 className="text-xl font-bold text-white mb-1">
                     {project.name}
                   </h3>
-                  <p className="text-sm text-gray-500 italic mb-3">
+                  <p className="text-xs text-gray-400 italic mb-4 leading-relaxed">
                     {project.tagline}
                   </p>
-                  <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  <p className="text-gray-400 text-sm leading-relaxed flex-1">
                     {project.description}
                   </p>
 
                   {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mt-4">
+                  <div className="flex flex-wrap gap-2 mt-6">
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-md"
+                        className="text-xs bg-white/5 text-gray-300 border border-white/5 px-2.5 py-1 rounded-md"
                       >
                         {tech}
                       </span>
@@ -318,21 +328,21 @@ export default function Projects() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex gap-3 mt-6">
+                  <div className="flex gap-3 mt-8">
                     <a
                       href={project.liveUrl}
-                      className="flex-1 text-center text-sm font-semibold text-white py-2 rounded-full transition-all duration-200 hover:shadow-md hover:scale-105"
+                      className="flex-1 text-center text-sm font-semibold text-white py-2.5 rounded-full transition-all duration-300 hover:shadow-md hover:scale-105"
                       style={{ backgroundColor: project.color }}
                     >
                       View Project
                     </a>
                     <a
                       href={project.githubUrl}
-                      className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 hover:bg-gray-50 transition-colors"
+                      className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all text-gray-400 hover:text-white"
                       aria-label="GitHub"
                     >
                       <svg
-                        className="w-5 h-5 text-gray-600"
+                        className="w-5 h-5"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                       >
@@ -348,18 +358,18 @@ export default function Projects() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-[#0C1C47] to-[#1a1a2e] text-white">
+      <section className="py-24 relative z-10 border-t border-white/5 bg-[#03060f]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">
+          <h2 className="text-4xl font-extrabold text-white mb-6 tracking-tight">
             Have an Idea We Should Build?
           </h2>
-          <p className="text-xl mb-8 text-gray-300 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
             We are always looking for meaningful problems to solve. Reach out
             and let&apos;s build something impactful together.
           </p>
           <Link
             href="/contact"
-            className="bg-[#00BFFF] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#FF6A00] transform hover:scale-105 transition-all duration-300 inline-block"
+            className="btn-primary text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg shadow-cyan-500/20 transform hover:scale-105 transition-all duration-300 inline-block"
           >
             Let&apos;s Talk
           </Link>
@@ -368,3 +378,4 @@ export default function Projects() {
     </div>
   );
 }
+

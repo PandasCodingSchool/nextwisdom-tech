@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
@@ -96,15 +96,15 @@ export default function RootLayout({
       "Leading software company in Jaipur, India, delivering innovative web development, mobile apps, AI solutions, and digital transformation services.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "UDB Rakshak, Shivam Nagar, Near SKIT College, Jagatpura",
-      addressLocality: "Jaipur",
-      addressRegion: "Rajasthan",
-      postalCode: "302017",
+      streetAddress: "Brook Field, Bangalore, India",
+      addressLocality: "Bangalore",
+      addressRegion: "Karnataka",
+      postalCode: "560048",
       addressCountry: "IN",
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-6266509696",
+      telephone: "+91-8630211986",
       contactType: "customer service",
       email: "info@nextwisdomtech.com",
       availableLanguage: ["English", "Hindi"],
@@ -115,7 +115,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakarta.variable} ${geistMono.variable} antialiased`}
       >
         <script
           type="application/ld+json"
