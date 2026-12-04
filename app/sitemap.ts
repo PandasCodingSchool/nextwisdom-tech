@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { projects } from './lib/site-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://nextwisdomtech.com';
@@ -34,5 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.7,
     },
+    ...["privacy", "terms"].map((path) => ({
+      url: `${baseUrl}/${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+    })),
+    ...projects.map((p) => ({
+      url: `${baseUrl}/projects/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
   ];
 }
