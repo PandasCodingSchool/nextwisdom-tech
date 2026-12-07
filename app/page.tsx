@@ -227,7 +227,7 @@ export default function Home() {
               </h2>
             </div>
             <p style={{ margin: 0, maxWidth: "42ch", fontSize: 19, lineHeight: 1.5, color: "var(--deep-2)", justifySelf: "end" }}>
-              Websites for local businesses and clinics, and products of our own. Here is a selection.
+              Websites for construction firms, clinics and local businesses, and products of our own. Here is a selection.
             </p>
           </div>
 
@@ -289,7 +289,7 @@ export default function Home() {
             className="nw-relative"
             style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 12 }}
           >
-            {projects.map((w, i) => (
+            {projects.filter((p) => p.image).map((w, i) => (
               <article
                 key={w.slug}
                 data-reveal
@@ -314,7 +314,7 @@ export default function Home() {
                     overflow: "hidden",
                   }}
                 >
-                  <DeviceMock frame={w.frame} host={w.host} shot={`${w.name} — screenshot`} size="feature" />
+                  <DeviceMock frame={w.frame} host={w.host} src={w.image} shot={`${w.name} website — screenshot`} size="feature" />
                 </div>
                 <div style={{ padding: "24px 28px 28px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: i % 2 ? "#a78bfa" : "#22d3ee" }}>

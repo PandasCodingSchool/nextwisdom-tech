@@ -5,7 +5,7 @@ import ProjectGrid from "./ProjectGrid";
 
 export const metadata: Metadata = {
   title: "Our Projects | Nextwisdom Tech - Client Work & In-House Products",
-  description: "Websites and apps built by Nextwisdom Tech: Moonlight Tailors, Vivaanya Physiotherapy & Rehab, and our own products MoodFood and Panda Coding School.",
+  description: "Websites and apps built by Nextwisdom Tech: Shree Balaji Enterprise Services, Moonlight Tailors, Vivaanya Physiotherapy & Rehab, and our own products MoodFood and Panda Coding School.",
   keywords: ["Nextwisdom Tech projects", "website development Bangalore", "app development India", "MoodFood", "Panda Coding School"],
   openGraph: {
     title: "Our Projects | Nextwisdom Tech",
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
                 Work that is <span style={{ color: "var(--violet)" }}>live</span> and in use.
               </h1>
               <p className="nw-hero-lead" style={{ maxWidth: "56ch" }}>
-                A selection from the 10+ projects we have delivered: websites for local businesses and clinics, and products
+                A selection from the 10+ projects we have delivered: websites for construction firms, clinics and local businesses, and products
                 of our own that we design, build and run ourselves.
               </p>
             </div>

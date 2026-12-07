@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -108,16 +109,28 @@ export function CtaBand({
   );
 }
 
-/** Placeholder browser window or phone used on project covers until real screenshots exist. */
+/** Screenshot (or placeholder label) inside a device frame. */
+export function Screenshot({ src, alt, label, sizes }: { src?: string; alt: string; label: string; sizes: string }) {
+  if (!src) return <div className="nw-shot nw-hatch-dark">{label}</div>;
+  return (
+    <div className="nw-shot" style={{ position: "relative", padding: 0, overflow: "hidden" }}>
+      <Image src={src} alt={alt} fill sizes={sizes} style={{ objectFit: "cover", objectPosition: "top center" }} />
+    </div>
+  );
+}
+
+/** Browser window or phone used on project covers; shows the screenshot when there is one, else a labelled placeholder. */
 export function DeviceMock({
   frame,
   host,
   shot,
+  src,
   size = "card",
 }: {
   frame: "browser" | "phone";
   host?: string;
   shot: string;
+  src?: string;
   size?: "card" | "feature";
 }) {
   if (frame === "phone") {
@@ -138,7 +151,7 @@ export function DeviceMock({
         <i />
         <span style={{ marginLeft: 10, fontFamily: "var(--font-mono)", fontSize: 10, color: "#8d9aa4" }}>{host}</span>
       </div>
-      <div className="nw-shot nw-hatch-dark">{shot}</div>
+      <Screenshot src={src} alt={shot} label={shot} sizes="(min-width:1080px) 600px, 90vw" />
     </div>
   );
 }
