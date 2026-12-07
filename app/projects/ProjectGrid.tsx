@@ -133,7 +133,7 @@ export default function ProjectGrid() {
                   <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: statusDot[p.status] }} />
                   {p.status}
                 </span>
-                <DeviceMock frame={p.frame} host={p.host} shot={`${p.name} — screenshot`} />
+                <DeviceMock frame={p.frame} host={p.host} src={p.image} shot={`${p.name} website — screenshot`} />
               </div>
               <div style={{ padding: "24px 26px 26px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: categoryColor[p.category] }}>

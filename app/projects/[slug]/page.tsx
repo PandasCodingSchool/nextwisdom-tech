@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TechLogo from "../../components/TechLogo";
-import { Breadcrumb, DeviceMock } from "../../components/ui";
+import { Breadcrumb, DeviceMock, Screenshot } from "../../components/ui";
 import { categoryColor, categoryTint, projectCovers, projects, stackRole, statusTone, tint } from "../../lib/site-data";
 
 type Params = { slug: string };
@@ -166,9 +166,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                     {cs ? "/courses" : ""}
                   </span>
                 </div>
-                <div className="nw-shot nw-hatch-dark" style={{ fontSize: 13 }}>
-                  {cs?.shot ?? `${p.name} — product screenshot · 1600×950`}
-                </div>
+                <Screenshot
+                  src={p.image}
+                  alt={`${p.name} website — home page`}
+                  label={cs?.shot ?? `${p.name} — product screenshot · 1600×950`}
+                  sizes="(min-width:1080px) 980px, 95vw"
+                />
               </div>
               {cs && (
                 <div

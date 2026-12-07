@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Breadcrumb, CtaBand, SectionHead } from "../components/ui";
 import { aboutStats, coreValues, founder, goals, teams, tint } from "../lib/site-data";
 
@@ -40,38 +41,24 @@ export default function AboutPage() {
             className="nw-deep nw-rise-2"
             style={{ flex: "1 1 320px", minWidth: 0, borderRadius: 28, padding: 16, display: "flex", flexDirection: "column", gap: 18 }}
           >
-            {/* TODO: replace the placeholder with a 4:5 founder photo. */}
             <div
-              className="nw-hatch-dark"
               style={{
                 flex: 1,
-                minHeight: 240,
+                minHeight: 320,
                 borderRadius: 20,
                 backgroundColor: "#121820",
                 position: "relative",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                overflow: "hidden",
               }}
             >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 104,
-                  height: 104,
-                  borderRadius: 30,
-                  background: "#22d3ee",
-                  color: "#04161b",
-                  fontWeight: 800,
-                  fontSize: 36,
-                  letterSpacing: "-0.04em",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {founder.initials}
-              </span>
+              <Image
+                src={founder.photo}
+                alt={`${founder.name}, ${founder.role}`}
+                fill
+                priority
+                sizes="(min-width:1080px) 30vw, 90vw"
+                style={{ objectFit: "cover", objectPosition: "center 20%" }}
+              />
             </div>
             <div style={{ padding: "0 8px 8px", display: "flex", flexDirection: "column", gap: 6 }}>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#a78bfa" }}>Founder profile</span>
@@ -138,22 +125,13 @@ export default function AboutPage() {
               </blockquote>
               <figcaption style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
                 <span style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: 14,
-                      background: "var(--cyan)",
-                      color: "var(--on-cyan)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontWeight: 800,
-                    }}
-                  >
-                    {founder.initials}
-                  </span>
+                  <Image
+                    src={founder.photo}
+                    alt=""
+                    width={48}
+                    height={48}
+                    style={{ borderRadius: 14, objectFit: "cover", objectPosition: "center 20%" }}
+                  />
                   <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                     <strong style={{ fontSize: 16 }}>{founder.name}</strong>
                     <span style={{ fontSize: 14, color: "var(--ink-2)" }}>{founder.role}</span>

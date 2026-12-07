@@ -248,6 +248,7 @@ export const founder = {
   name: "Pankaj Pandey",
   role: "Founder & Chief Architect",
   initials: "PP",
+  photo: "/team/pankaj-pandey.webp",
   tags: ["Software Architecture", "AI Integration", "Tech for Good"],
 };
 
@@ -314,12 +315,30 @@ export type Project = {
   stack: string[];
   frame: "browser" | "phone";
   host?: string;
+  /** Screenshot in /public, shown inside the device frame. Without one, a placeholder is shown. */
+  image?: string;
   liveUrl: string;
   githubUrl?: string;
   caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "shree-balaji",
+    name: "Shree Balaji Enterprise Services",
+    category: "Construction",
+    kind: "Client project",
+    status: "Live",
+    client: "Shree Balaji Enterprise Services Pvt. Ltd.",
+    tagline: "Civil, building and railway construction, presented with confidence",
+    desc: "Shree Balaji Enterprise Services Pvt. Ltd. is a trusted name in the construction industry, offering end-to-end solutions in civil engineering, building construction and railway infrastructure.",
+    more: "Its experienced team ensures every project meets the highest standards of quality and safety. We built the company website to present that work, from TRD work to railway electrification, to the clients and partners who need to find it.",
+    stack: [],
+    frame: "browser",
+    host: "sbespvtltd.com",
+    image: "/projects/shree-balaji.webp",
+    liveUrl: "https://sbespvtltd.com/",
+  },
   {
     slug: "moonlight-tailors",
     name: "Moonlight Tailors",
@@ -333,6 +352,7 @@ export const projects: Project[] = [
     stack: [],
     frame: "browser",
     host: "moonlighttailors.com",
+    image: "/projects/moonlight-tailors.webp",
     liveUrl: "https://www.moonlighttailors.com/",
   },
   {
@@ -348,6 +368,7 @@ export const projects: Project[] = [
     stack: [],
     frame: "browser",
     host: "vivaanyaphysio.com",
+    image: "/projects/vivaanya-physio.webp",
     liveUrl: "https://vivaanyaphysio.com",
   },
   {
@@ -376,6 +397,7 @@ export const projects: Project[] = [
     stack: [],
     frame: "browser",
     host: "pandascodingschool.com",
+    image: "/projects/panda-coding-school.webp",
     liveUrl: "https://www.pandascodingschool.com/",
   },
 ];
@@ -384,12 +406,14 @@ export const projectCategories = ["All", ...Array.from(new Set(projects.map((p) 
 export const projectKinds = ["All types", "Client project", "In-house product"] as const;
 
 export const categoryColor: Record<string, string> = {
+  Construction: "var(--cyan)",
   "Fashion & Retail": "var(--warn)",
   Healthcare: "var(--violet)",
   "Food & Lifestyle": "var(--success)",
   Education: "var(--cyan)",
 };
 export const categoryTint: Record<string, string> = {
+  Construction: "var(--cyan-t)",
   "Fashion & Retail": "var(--warn-t)",
   Healthcare: "var(--violet-t)",
   "Food & Lifestyle": "var(--success-t)",
