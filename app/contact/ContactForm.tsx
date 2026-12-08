@@ -110,10 +110,10 @@ export default function ContactForm() {
           ✓
         </span>
         <h2 style={{ margin: "8px 0 0", fontSize: "clamp(28px,2.8vw,40px)", fontWeight: 800, letterSpacing: "-0.04em" }}>
-          Thank you for your message!
+          We&apos;ve received your message
         </h2>
         <p className="nw-lead" style={{ maxWidth: "40ch" }}>
-          We will get back to you soon, usually within one working day.
+          Thank you for reaching out. We will contact you shortly.
         </p>
         <button type="button" onClick={reset} className="nw-btn nw-btn--outline" style={{ marginTop: 8, height: 52, padding: "0 22px", fontSize: 16 }}>
           Send another message
@@ -179,9 +179,9 @@ export default function ContactForm() {
           </span>
           <span style={{ color: "var(--ink)" }}>
             <strong style={{ color: "var(--danger)" }}>Your message wasn&apos;t sent.</strong> Something went wrong on our side.
-            Your details are still here, so you can try again, or email{" "}
-            <a href={`mailto:${company.emails[0]}`} style={{ color: "var(--danger)", textDecoration: "underline" }}>
-              {company.emails[0]}
+            Your details are still here, so you can try again, or call us on{" "}
+            <a href={company.phoneHref} style={{ color: "var(--danger)", textDecoration: "underline" }}>
+              {company.phone}
             </a>
             .
           </span>
