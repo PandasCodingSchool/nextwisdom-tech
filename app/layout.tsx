@@ -49,11 +49,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Nextwisdom Tech", url: siteUrl }],
   creator: "Nextwisdom Tech",
   publisher: "Nextwisdom Tech",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/favicon.ico",
-    apple: "/apple-icon.png",
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -64,9 +59,9 @@ export const metadata: Metadata = {
       "Leading software company delivering innovative web, mobile, AI, and cloud solutions that drive business growth and digital transformation.",
     images: [
       {
-        url: "/logo.png",
-        width: 1024,
-        height: 1024,
+        url: "/logo-mark.png",
+        width: 512,
+        height: 512,
         alt: "Nextwisdom Tech",
       },
     ],
@@ -76,7 +71,7 @@ export const metadata: Metadata = {
     title: "Nextwisdom Tech - Smart Solutions, Smarter Tomorrow",
     description:
       "Leading software company delivering innovative web, mobile, AI, and cloud solutions.",
-    images: ["/logo.png"],
+    images: ["/logo-mark.png"],
   },
   robots: {
     index: true,
@@ -104,7 +99,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Nextwisdom Tech",
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/logo-mark.png`,
     description:
       "Software studio in Bangalore, India, delivering web development, mobile apps, AI solutions, and digital transformation services.",
     address: {

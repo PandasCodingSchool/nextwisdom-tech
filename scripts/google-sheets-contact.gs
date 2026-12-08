@@ -1,29 +1,32 @@
 /**
  * Nextwisdom Tech — contact form → Google Sheets
  *
+ * Every message sent from the website's contact form is added as a new row in this sheet.
+ *
  * SETUP (about 5 minutes)
- * 1. Create a new Google Sheet (e.g. "Website enquiries") in the company Google account.
+ * 1. Create a new Google Sheet (e.g. "Website enquiries"). Any Google account works.
  * 2. In the sheet: Extensions → Apps Script. Delete the sample code and paste this whole file.
- * 3. Change SECRET below to a long random string (e.g. 32+ letters and numbers). Save.
- * 4. Click Deploy → New deployment → type "Web app".
+ * 3. Change SECRET below to the GOOGLE_SHEETS_SECRET value from the website's .env.local. Save (Ctrl + S).
+ * 4. Click Deploy → New deployment → gear icon → Web app.
  *      Execute as:      Me
  *      Who has access:  Anyone
- *    Click Deploy, approve the permissions, and copy the Web app URL (it ends in /exec).
- * 5. In the website's environment (a .env.local file locally, and the hosting provider's
- *    environment variables in production) set:
+ *    Click Deploy, approve the permissions (Advanced → Go to … if Google warns the app is unverified),
+ *    and copy the Web app URL (it ends in /exec).
+ * 5. In the website's environment (.env.local locally, and Vercel → Settings → Environment Variables
+ *    in production) set:
  *      GOOGLE_SHEETS_WEBHOOK_URL=<the /exec URL>
  *      GOOGLE_SHEETS_SECRET=<the same SECRET as below>
- * 6. Restart / redeploy the website and send a test message from /contact.
+ * 6. Redeploy the website and send a test message from /contact. A new "Enquiries" tab appears
+ *    in the sheet with the message.
  *
- * If you edit this script later, use Deploy → Manage deployments → Edit → New version,
+ * To see new enquiries on your phone, install the Google Sheets app and open this sheet.
+ *
+ * If you edit this script later, use Deploy → Manage deployments → Edit → Version: New version,
  * so the /exec URL stays the same.
- *
- * Optional: to get an email for every new enquiry, set NOTIFY_EMAIL below.
  */
 
 const SECRET = "CHANGE-ME-to-a-long-random-string";
 const SHEET_NAME = "Enquiries";
-const NOTIFY_EMAIL = ""; // e.g. "info@nextwisdomtech.com"
 
 const HEADERS = ["Submitted at", "Name", "Email", "Company", "Needs", "Message", "Page", "User agent"];
 
@@ -56,17 +59,6 @@ function doPost(e) {
       safe(data.page),
       safe(data.userAgent),
     ]);
-
-    if (NOTIFY_EMAIL) {
-      MailApp.sendEmail({
-        to: NOTIFY_EMAIL,
-        replyTo: data.email,
-        subject: "New website enquiry from " + data.name,
-        body:
-          "Name: " + data.name + "\nEmail: " + data.email + "\nCompany: " + (data.company || "-") +
-          "\nNeeds: " + (data.needs || "-") + "\n\n" + data.message,
-      });
-    }
 
     return json_({ ok: true });
   } catch (err) {
