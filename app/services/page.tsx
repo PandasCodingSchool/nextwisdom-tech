@@ -120,7 +120,7 @@ export default function ServicesPage() {
                     margin: 0,
                     padding: 0,
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,200px),1fr))",
+                    gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,140px),1fr))",
                     gap: 10,
                   }}
                 >
@@ -130,8 +130,8 @@ export default function ServicesPage() {
                       style={{
                         borderRadius: 18,
                         background: t.t,
-                        padding: 20,
-                        minHeight: 116,
+                        padding: "clamp(16px,2vw,20px)",
+                        minHeight: 96,
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "space-between",

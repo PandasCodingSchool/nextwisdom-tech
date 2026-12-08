@@ -69,7 +69,7 @@ export default function AboutPage() {
         </div>
         <dl data-reveal className="nw-row nw-gap" style={{ margin: "clamp(10px,1.2vw,16px) 0 0" }}>
           {aboutStats.map((s) => (
-            <div key={s.label} className="nw-stat" style={{ flex: "1 1 220px", background: s.bg }}>
+            <div key={s.label} className="nw-stat" style={{ flex: "1 1 150px", background: s.bg }}>
               <dt className="nw-stat-label">{s.label}</dt>
               <dd data-count className="nw-stat-num" style={{ color: s.c }}>
                 {s.value}
