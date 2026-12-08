@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    .ring { stroke: #0c1a24; }
+    @media (prefers-color-scheme: dark) { .ring { stroke: #eef3f5; } }
+  </style>
+  <circle class="ring" cx="50" cy="50" r="35" fill="none" stroke-width="8"/>
+  <circle cx="21" cy="23" r="13" fill="#22d3ee"/>
+  <circle cx="79" cy="77" r="13" fill="#a78bfa"/>
+</svg>
