@@ -1,5 +1,6 @@
 /** "Orbit" mark (design option 1c): one ring with a cyan and a violet node. The ring follows the theme ink colour. */
-export default function LogoMark({ size = 40 }: { size?: number }) {
+/** `size` is a pixel number or any CSS length (e.g. "var(--x)") so it can change with screen width. */
+export default function LogoMark({ size = 40 }: { size?: number | string }) {
   return (
     <span
       aria-hidden="true"
@@ -49,7 +50,7 @@ export default function LogoMark({ size = 40 }: { size?: number }) {
   );
 }
 
-export function Wordmark({ size = 17 }: { size?: number }) {
+export function Wordmark({ size = 17 }: { size?: number | string }) {
   return (
     <span style={{ fontSize: size, fontWeight: 600, letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>
       Nextwisdom <strong style={{ fontWeight: 800, color: "var(--cyan)" }}>Tech</strong>

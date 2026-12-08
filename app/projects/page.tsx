@@ -42,27 +42,11 @@ export default function ProjectsPage() {
               </p>
             </div>
           </div>
-          <dl
-            className="nw-rise-2 nw-gap"
-            style={{ flex: "1 1 300px", minWidth: 0, margin: 0, display: "flex", flexDirection: "column" }}
-          >
+          <dl className="nw-rise-2 nw-gap nw-summary">
             {summary.map((s) => (
-              <div
-                key={s.label}
-                style={{
-                  flex: 1,
-                  minHeight: 120,
-                  borderRadius: 22,
-                  background: s.bg,
-                  padding: "20px 24px",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  gap: 16,
-                }}
-              >
+              <div key={s.label} className="nw-summary-item" style={{ background: s.bg }}>
                 <dt style={{ fontSize: 15, color: s.lc }}>{s.label}</dt>
-                <dd style={{ margin: 0, fontSize: "clamp(44px,4.6vw,68px)", fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9, color: s.c }}>
+                <dd className="nw-summary-num" style={{ color: s.c }}>
                   {s.value}
                 </dd>
               </div>

@@ -103,22 +103,12 @@ export default function Home() {
             <div
               role="img"
               aria-label="Nextwisdom Tech logo"
-              className="nw-card nw-rise"
-              style={{
-                borderRadius: 28,
-                minHeight: "clamp(150px,14vw,210px)",
-                padding: "24px 28px",
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 18,
-                animationDelay: ".1s",
-              }}
+              className="nw-card nw-rise nw-hero-logo"
+              style={{ animationDelay: ".1s" }}
             >
-              <LogoMark size={88} />
-              <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <Wordmark size={28} />
+              <LogoMark size="var(--hl-mark)" />
+              <span style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+                <Wordmark size="var(--hl-word)" />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--ink-3)" }}>{company.tagline}</span>
               </span>
             </div>
@@ -139,18 +129,7 @@ export default function Home() {
       {/* ---------- Stack marquee ---------- */}
       <section aria-label="Technology stack" className="nw-wrap" style={{ marginTop: "clamp(14px,1.4vw,18px)" }}>
         <div className="nw-card" style={{ borderRadius: 22, display: "flex", alignItems: "stretch", overflow: "hidden" }}>
-          <div
-            style={{
-              flex: "none",
-              padding: "18px 22px",
-              borderRight: "1px solid var(--line)",
-              fontSize: 14,
-              fontWeight: 600,
-              display: "flex",
-              alignItems: "center",
-              maxWidth: "44%",
-            }}
-          >
+          <div className="nw-marquee-label">
             Our everyday stack
           </div>
           <div className="nw-marquee-mask">
@@ -236,20 +215,7 @@ export default function Home() {
             className="nw-relative"
             style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: 12 }}
           >
-            <div
-              style={{
-                gridRow: "span 2",
-                borderRadius: 24,
-                background: "#a78bfa",
-                color: "#140b2e",
-                padding: "clamp(24px,3vw,36px)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: 40,
-                minHeight: 300,
-              }}
-            >
+            <div className="nw-work-big">
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, fontWeight: 600 }}>Projects delivered</span>
               <span
                 data-count
